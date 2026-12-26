@@ -35,7 +35,7 @@ const fitfuelAuth=(()=>{
   return {accessToken,login,signup,logout,hasSession:()=>!!session?.refresh_token};
 })();
 function initFitfuelAuth(){
-  const form=document.querySelector('#fitfuel-login'),gate=document.querySelector('#auth-gate'),main=document.querySelector('.shell'),logout=document.querySelector('#fitfuel-logout'),feedback=document.querySelector('#auth-feedback');
+  const form=document.querySelector('#fitfuel-login'),gate=document.querySelector('#auth-gate'),main=document.querySelector('main.shell'),logout=document.querySelector('#fitfuel-logout'),feedback=document.querySelector('#auth-feedback');
   const enter=()=>{gate.hidden=true;main.hidden=false;logout.hidden=false;load();};
   logout.addEventListener('click',()=>fitfuelAuth.logout());
   form.addEventListener('submit',async e=>{
