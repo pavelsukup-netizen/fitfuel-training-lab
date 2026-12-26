@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Soukromý tréninkový deník FitFuel">
+  <title>FitFuel / Training Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./auth.js"></script>
+  <script defer src="./planning.js"></script>
+  <script defer src="./categories.js"></script>
+  <script defer src="./catalog-ui.js"></script>
+  <script defer src="./daily.js"></script>
+  <script defer src="./session.js"></script>
+  <script defer src="./analytics.js"></script>
+  <script defer src="./dashboard.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <section id="auth-gate" class="shell" hidden><div class="card section">
+    <div class="brand">FIT<b>FUEL</b><small>TRAINING LAB</small></div>
+    <h1>Soukromý tréninkový deník</h1>
+    <p>Přihlas se svým účtem. Při prvním použití si vytvoř účet se stejnou e-mailovou adresou.</p>
+    <form id="fitfuel-login"><label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <label>Heslo<input type="password" name="password" autocomplete="current-password" minlength="8" required></label>
+    <div class="actions"><button type="submit" value="login">Přihlásit se</button><button type="submit" value="signup" class="secondary">Vytvořit účet</button></div>
+    <p id="auth-feedback" role="status" aria-live="polite"></p></form></div></section>
+  <main class="shell" hidden>
+    <header class="top">
+      <div class="brand">FIT<b>FUEL</b><small>TRAINING LAB</small></div>
+      <button id="fitfuel-logout" type="button" class="secondary small" hidden>Odhlásit</button><div id="status" class="status" data-state="loading" role="status">Načítám data</div>
+    </header>
+    <div id="connection" class="card sync-error" hidden>
+      <p id="connection-message"></p>
+      <button id="retry" class="secondary small" type="button">Načíst znovu</button>
+    </div>
+    <div id="view"><div class="card empty">Načítám tréninkový deník…</div></div>
+  </main>
+  <footer id="bottom" class="bottom" hidden>
+    <nav id="nav" class="nav" aria-label="Hlavní navigace"></nav>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
